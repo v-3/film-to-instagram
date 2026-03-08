@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Serif+JP:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --washi: #F5F0E8;
+  --ink: #1A1A1A;
+  --red: #8B1A1A;
+  --aged: #4A4A3A;
+  --paper: #D4C5A9;
+  --paper-light: #EDE6D6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--washi);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  line-height: 2;
+  letter-spacing: 0.01em;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Typography */
+.font-display {
+  font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+}
+
+.font-body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Ink stroke rule */
+.ink-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--ink) 20%, var(--ink) 80%, transparent 100%);
+  opacity: 0.12;
+}
+
+/* Lesson callout */
+.lesson-callout {
+  border-left: 3px solid var(--red);
+  padding: 2rem 2.5rem;
+  margin: 3rem 0;
+  background: linear-gradient(135deg, rgba(139, 26, 26, 0.03) 0%, transparent 100%);
+  font-style: italic;
+  color: var(--aged);
+  font-size: 1.25rem;
+  line-height: 1.9;
+  position: relative;
+}
+
+/* Hanko stamp circle */
+.hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  font-family: 'Shippori Mincho', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+/* Film squares */
+.film-square {
+  aspect-ratio: 1;
+  border: 1px solid rgba(26, 26, 26, 0.18);
+  background: transparent;
+  transition: background 0.4s ease, transform 0.4s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.film-square:not(.taken):hover {
+  border-color: rgba(26, 26, 26, 0.45);
+}
+
+.film-square.taken {
+  background: var(--ink);
+  transform: scale(0.85);
+}
+
+.film-square.flash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.9);
+  animation: film-flash 0.28s ease-out forwards;
+}
+
+@keyframes film-flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.film-square.filled {
+  background: var(--ink);
+  transform: scale(0.85);
+}
+
+.film-square.kodak {
+  background: var(--red);
+  transform: scale(0.85);
+}
+
+/* Pull quote */
+.pull-quote {
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.4;
+  color: var(--ink);
+  transform: rotate(-0.5deg);
+}
+
+/* Vertical text decoration */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--paper);
+  opacity: 0.5;
+  user-select: none;
+}
+
+/* Section label */
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--aged);
+  text-transform: uppercase;
+}
+
+/* Flow diagram nodes */
+.flow-node {
+  padding: 1rem 2rem;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  color: rgba(26, 26, 26, 0.3);
+  transition: color 0.5s ease, border-color 0.5s ease;
+  white-space: nowrap;
+}
+
+.flow-node.active {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.flow-arrow {
+  color: rgba(26, 26, 26, 0.2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  transition: color 0.5s ease;
+}
+
+.flow-arrow.active {
+  color: var(--red);
+}
+
+/* Ink wash grid cells */
+.inkwash-cell {
+  aspect-ratio: 1;
+  background: transparent;
+  border: 1px solid rgba(212, 197, 169, 0.3);
+  transition: background 0.8s ease, opacity 0.8s ease;
+}
+
+/* Form inputs */
+.ink-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.25);
+  padding: 0.75rem 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s ease;
+  letter-spacing: 0.02em;
+}
+
+.ink-input:focus {
+  border-bottom-color: var(--red);
+}
+
+.ink-input::placeholder {
+  color: var(--paper);
+  font-style: italic;
+}
+
+/* Submit button */
+.hanko-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2.5rem;
+  background: var(--red);
+  color: var(--washi);
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  border: none;
+  cursor: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: 4px 4px 0 rgba(139, 26, 26, 0.25);
+}
+
+.hanko-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 3px 3px 0 rgba(139, 26, 26, 0.25);
+}
+
+.hanko-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 rgba(139, 26, 26, 0);
+}
+
+/* Vision cards */
+.vision-card {
+  background: linear-gradient(135deg, #FAF7F0 0%, #EEE8D8 100%);
+  border: 1px solid rgba(212, 197, 169, 0.5);
+  padding: 2rem;
+  position: relative;
+  box-shadow: 2px 2px 12px rgba(26, 26, 26, 0.05);
+}
+
+.vision-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 50%;
+  background: var(--red);
+  opacity: 0.35;
+}
+
+/* Substack CTA */
+.substack-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 2rem;
+  border: 1px solid var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: transparent;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: background 0.3s ease, color 0.3s ease;
+  cursor: none;
+}
+
+.substack-btn:hover {
+  background: var(--ink);
+  color: var(--washi);
+}
+
+.substack-btn-primary {
+  background: var(--ink);
+  color: var(--washi);
+  padding: 1.25rem 3rem;
+  font-size: 1.2rem;
+}
+
+.substack-btn-primary:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--washi);
+}
+
+/* Scroll indicator */
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--ink), transparent);
+  animation: scroll-fade 2s ease-in-out infinite;
+}
+
+@keyframes scroll-fade {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 0.7; transform: scaleY(0.7); }
+}
+
+/* Section spacing */
+.section {
+  padding: 8rem 0;
+  position: relative;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.container-wide {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+/* Custom cursor */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  mix-blend-mode: multiply;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(26, 26, 26, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease;
+}
+
+/* Selection */
+::selection {
+  background: rgba(139, 26, 26, 0.12);
+  color: var(--ink);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--washi);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--paper);
+  border-radius: 2px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: none;
+}
